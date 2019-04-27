@@ -20,7 +20,29 @@ To test the branch instructions I made sure to test each one so that there was o
 ![Imgur](https://i.imgur.com/T3birbd.jpg)
 
 ## Load and Store Instructions
-For the testing of the store instructions I saved 3 different values to 3 different places within memory, each number differing in sign and magnitude.
+For the testing of the store instructions I saved 3 different values to 3 different places within memory, each number differing in sign and magnitude. 
+
+## Jump Instructions
+### Jump and Link
+For this instruction I simply had a jal instruction skip an addi (adding -1 to the t6 register) to get to an addi where 2 is added to the t6 register. As the -1 addition is skipped, the correct output would be a 2 in the t6 output and then a 1 in the t5 register as this is the address of the instruction that was skipped. These correct results can be seen below.
+
+![Imgur](https://i.imgur.com/PbqTGkq.jpg)
+
+### Jump and Link Register
+To test this instruction I added one to the t0 register then used that instruction as well as 1 as an immediate to have the jump move 2 instructions ahead. The instruction skipped is an addi instruction of -1 to the t6 register as above. So, much like above, the t6 register should read 2, but the t5 register should read 2 as well as that is the address of the instruction skipped. The correct result is displayed below.
+
+![Imgur](https://i.imgur.com/celliRR.jpg)
+
+## LUI and AUIPC
+### Load Upper Immediate
+To test the load upper immediate instruction I simply used just that instruction and used the upper immediate of 3. Therefore, you should see a light lit up on both LEDR12 and LEDR13. This can be seen in the result.
+
+![Imgur](https://i.imgur.com/hLriAsR.jpg)
+
+### Add Upper Immediate to PC
+For the test of the AUIPC instruction I first had two nop instructions so that the PC would be incremented to 2 before then adding 5 to the upper bits of the PC (starting at bit 12). This sum was saved to the t6 register and is displayed in binary on the red LED's in the image below.
+
+![Imgur](https://i.imgur.com/6fQTwWx.jpg)
 
 # Citations
 -The Verilog code for my register file module was made referencing [a University of Washington page](https://courses.cs.washington.edu/courses/cse370/10sp/pdfs/lectures/regfile.txt) webpage with some additional changes made to the code before I used it myself. 
