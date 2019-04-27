@@ -10,7 +10,7 @@ To test my completed processor I wrote a series of programs in assembly within t
 ### Integer Instructions
 One program was written to test all of the integer instructions, including integer-immediate, and integer-register instructions. The [program](https://github.com/EricSchonauer/RISC-V-Processor/blob/master/TestAssembly/intBench.s) can be seen within the TestAssembly directory. In the program I used every integer instruction in such a way as to produce the number 13 (this was tested to be the correct result in Ripes) in the t6 (x31) register. The way I constructed the DONE state on my processor was such that the bottom 16 bits of the t6 register is displayed on the red LED's. The bottom byte of t5 is also displayed on the green LED's. The result of running the program on the FPGA can be seen below.
 
-[Imgur](https://i.imgur.com/OVppsv8.jpg)
+![Imgur](https://i.imgur.com/OVppsv8.jpg)
 
 # Citations
 -The Verilog code for my register file module was made referencing [a University of Washington page](https://courses.cs.washington.edu/courses/cse370/10sp/pdfs/lectures/regfile.txt) webpage with some additional changes made to the code before I used it myself. 
