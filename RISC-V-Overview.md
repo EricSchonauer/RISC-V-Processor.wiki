@@ -14,6 +14,14 @@ One program was written to test all of the integer instructions, including integ
 
 The number 13 in binary representation can clearly be seen on the first 4 bits of the t6 register output. Thus, I concluded that the integer instructions worked as expected.
 
+## Branch Instructions
+To test the branch instructions I made sure to test each one so that there was one case of a taken branch and one case of a taken branch. To ensure branches were being taken as is expected I used a series of addi instructions to add numbers to the t5 and t6 registers. If the correct addi instructions were being skipped then the result of t6 was to be 2, and t5 was to be 1. The correct output can be seen from my test run below. The test program can be found [here](https://github.com/EricSchonauer/RISC-V-Processor/blob/master/TestAssembly/branchMark.as).
+
+![Imgur](https://i.imgur.com/T3birbd.jpg)
+
+## Load and Store Instructions
+For the testing of the store instructions I saved 3 different values to 3 different places within memory, each number differing in sign and magnitude.
+
 # Citations
 -The Verilog code for my register file module was made referencing [a University of Washington page](https://courses.cs.washington.edu/courses/cse370/10sp/pdfs/lectures/regfile.txt) webpage with some additional changes made to the code before I used it myself. 
 
