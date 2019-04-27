@@ -13,6 +13,6 @@ yo yo yo
 # Citations
 -The Verilog code for my register file module was made referencing [a University of Washington page](https://courses.cs.washington.edu/courses/cse370/10sp/pdfs/lectures/regfile.txt) webpage with some additional changes made to the code before I used it myself. 
 
--The RISC-V simulator, [Ripes](https://github.com/mortbopet/Ripes), made by Morten Borup Petersen proved invaluable. It helped not only for testing that the benchmark programs I wrote myself worked, but also for easy conversion to byte code (to be inserted directly into my processor's memory).
+-The RISC-V simulator, [Ripes](https://github.com/mortbopet/Ripes), made by Morten Borup Petersen proved invaluable. It helped not only for testing that the benchmark programs I wrote myself worked, but also for easy conversion to machine code (to be inserted directly into my processor's memory).
 
 -Thank you to my professor, Dr. Peter Jamieson and peer, Tyler McGrew, who both offered me quite a bit of help and advice throughout the project.
