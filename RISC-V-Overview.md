@@ -48,6 +48,9 @@ For the test of the AUIPC instruction I first had two nop instructions so that t
 
 ![Imgur](https://i.imgur.com/6fQTwWx.jpg)
 
+# Parallel Processor System
+To extend my project I chose to implement a system of parallel processors with a shared RAM. To allow each CPU to access the RAM without having them write to the same address simultaneously I created a lock and unlock instruction. If a CPU gets a lock instruction it sends a signal to a circuit sitting outside each processor. This serves as an intermediate between the CPU's and the RAM. When this signal is received, it locks the RAM to the processor that claimed it, and should the other CPU wish to lock the RAM for itself during that time it will wait until it is unlocked again by the other CPU.
+
 # Citations
 -The Verilog code for my register file module was made referencing [a University of Washington page](https://courses.cs.washington.edu/courses/cse370/10sp/pdfs/lectures/regfile.txt) webpage with some additional changes made to the code before I used it myself. 
 
