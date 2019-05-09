@@ -54,7 +54,7 @@ To extend my project I chose to implement a system of parallel processors with a
 ### Testing of Parallel Processors
 Having tested one processor alone I knew each instruction worked as intended. So, all that needed to be tested was the mediator between both CPU's and the RAM. To do this I wrote two small programs, again in Ripes, and uploaded them to the board that the results were as expected. For the first I simply had each processor run the same program at the same time, with processor 1 writing the number 31 to address 200 and processor 2 writing the number 45. 
 
-The output of this program was as expected as processor 2 waited to write 45 until processor 1 was finished. Therefore, when processor 1 loaded the word back into t6 (the output register) it loaded back its own value as processor 2 had yet to reach the store instruction. You can see the output below where the first 8 red LED's indicate the first byte of the t6 register for processor 1, and the green LED's representing the same for processor 2. (The assembly for this program can be seen in the benchmarks folder; it is called parallel1.as)
+The output of this program was as expected as processor 2 waited to write 45 until processor 1 was finished. Therefore, when processor 1 loaded the word back into t6 (the output register) it loaded back its own value as processor 2 had yet to reach the store instruction. You can see the output below where the first 8 red LED's indicate the first byte of the t6 register for processor 1, and the green LED's representing the same for processor 2. (The assembly for this program can be seen in the TestAssembly folder; it is called parallel1.as)
 
 ![Imgur](https://i.imgur.com/mzg1HdL.jpg)
 
