@@ -54,9 +54,17 @@ To extend my project I chose to implement a system of parallel processors with a
 ### Testing of Parallel Processors
 Having tested one processor alone I knew each instruction worked as intended. So, all that needed to be tested was the mediator between both CPU's and the RAM. To do this I wrote two small programs, again in Ripes, and uploaded them to the board that the results were as expected. For the first I simply had each processor run the same program at the same time, with processor 1 writing the number 31 to address 200 and processor 2 writing the number 45. 
 
-The output of this program was as expected as processor 2 waited to write 45 until processor 1 was finished. Therefore, when processor 1 loaded the word back into t6 (the output register) it loaded back its own value as processor 2 had yet to reach the store instruction. You can see the output below where the first 8 red LED's indicate the first byte of the t6 register for processor 1, and the green LED's representing the same for processor 2.
+The output of this program was as expected as processor 2 waited to write 45 until processor 1 was finished. Therefore, when processor 1 loaded the word back into t6 (the output register) it loaded back its own value as processor 2 had yet to reach the store instruction. You can see the output below where the first 8 red LED's indicate the first byte of the t6 register for processor 1, and the green LED's representing the same for processor 2. (The assembly for this program can be seen in the benchmarks folder; it is called parallel1.as)
 
 ![Imgur](https://i.imgur.com/mzg1HdL.jpg)
+
+I wrote one more program after this to make sure that the lock truly does lock the RAM. To do this I again had processor 1 lock the RAM however, while it had the RAM locked I had processor 2 attempt to write the number 45 to address 200. The output came as expected with that store instruction being ignored while processor 1 had locked the RAM. So, the value 31 (which processor 1 had written to address 200) is displayed on processor 1's output on the red LED's. (The assembly for this test program is parallel2.as) A picture of the output is shown below.
+
+![](https://i.imgur.com/UezttCN.jpg)
+
+Two video explanations of the parallel processor system's tests can be viewed on Youtube:
+-[Here](https://youtu.be/g7vXu2VgGiU) is the explanation for parallel1.as
+-[The explanation](https://youtu.be/iLiD27zcWiY) for parallel2.as
 
 # Citations
 -The Verilog code for my register file module was made referencing [a University of Washington page](https://courses.cs.washington.edu/courses/cse370/10sp/pdfs/lectures/regfile.txt) webpage with some additional changes made to the code before I used it myself. 
