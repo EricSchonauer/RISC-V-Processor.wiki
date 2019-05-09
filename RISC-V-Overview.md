@@ -56,7 +56,7 @@ Having tested one processor alone I knew each instruction worked as intended. So
 
 The output of this program was as expected as processor 2 waited to write 45 until processor 1 was finished. Therefore, when processor 1 loaded the word back into t6 (the output register) it loaded back its own value as processor 2 had yet to reach the store instruction. You can see the output below where the first 8 red LED's indicate the first byte of the t6 register for processor 1, and the green LED's representing the same for processor 2.
 
-![Imgur](https://imgur.com/a/3PCavK2)
+![Imgur](https://i.imgur.com/mzg1HdL.jpg)
 
 # Citations
 -The Verilog code for my register file module was made referencing [a University of Washington page](https://courses.cs.washington.edu/courses/cse370/10sp/pdfs/lectures/regfile.txt) webpage with some additional changes made to the code before I used it myself. 
