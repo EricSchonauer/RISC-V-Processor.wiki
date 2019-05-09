@@ -63,7 +63,9 @@ I wrote one more program after this to make sure that the lock truly does lock t
 ![](https://i.imgur.com/UezttCN.jpg)
 
 Two video explanations of the parallel processor system's tests can be viewed on Youtube:
+
 -[Here](https://youtu.be/g7vXu2VgGiU) is the explanation for parallel1.as
+
 -[The explanation](https://youtu.be/iLiD27zcWiY) for parallel2.as
 
 # Citations
