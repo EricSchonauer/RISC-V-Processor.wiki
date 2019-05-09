@@ -49,7 +49,14 @@ For the test of the AUIPC instruction I first had two nop instructions so that t
 ![Imgur](https://i.imgur.com/6fQTwWx.jpg)
 
 # Parallel Processor System
-To extend my project I chose to implement a system of parallel processors with a shared RAM. To allow each CPU to access the RAM without having them write to the same address simultaneously I created a lock and unlock instruction. If a CPU gets a lock instruction it sends a signal to a circuit sitting outside each processor. This serves as an intermediate between the CPU's and the RAM. When this signal is received, it locks the RAM to the processor that claimed it, and should the other CPU wish to lock the RAM for itself during that time it will wait until it is unlocked again by the other CPU.
+To extend my project I chose to implement a system of parallel processors with a shared RAM. To allow each CPU to access the RAM without having them write to the same address simultaneously I created a lock and unlock instruction. If a CPU gets a lock instruction it sends a signal to a circuit sitting outside each processor. This serves as an mediator between the CPU's and the RAM. When this signal is received, it locks the RAM to the processor that claimed it, and should the other CPU wish to lock the RAM for itself during that time it will wait until it is unlocked again by the other CPU.
+
+### Testing of Parallel Processors
+Having tested one processor alone I knew each instruction worked as intended. So, all that needed to be tested was the mediator between both CPU's and the RAM. To do this I wrote two small programs, again in Ripes, and uploaded them to the board that the results were as expected. For the first I simply had each processor run the same program at the same time, with processor 1 writing the number 31 to address 200 and processor 2 writing the number 45. 
+
+The output of this program was as expected as processor 2 waited to write 45 until processor 1 was finished. Therefore, when processor 1 loaded the word back into t6 (the output register) it loaded back its own value as processor 2 had yet to reach the store instruction. You can see the output below where the first 8 red LED's indicate the first byte of the t6 register for processor 1, and the green LED's representing the same for processor 2.
+
+![Imgur](https://imgur.com/a/3PCavK2)
 
 # Citations
 -The Verilog code for my register file module was made referencing [a University of Washington page](https://courses.cs.washington.edu/courses/cse370/10sp/pdfs/lectures/regfile.txt) webpage with some additional changes made to the code before I used it myself. 
